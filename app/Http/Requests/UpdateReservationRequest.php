@@ -11,9 +11,6 @@ class UpdateReservationRequest extends FormRequest
         return true;
     }
 
-    /**
-     * Sanitize submitted customer information.
-     */
     protected function prepareForValidation(): void
     {
         $data = [];

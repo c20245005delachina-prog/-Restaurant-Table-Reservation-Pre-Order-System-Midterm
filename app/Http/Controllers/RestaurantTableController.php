@@ -17,9 +17,6 @@ class RestaurantTableController extends Controller
         private ReservationService $service
     ) {}
 
-    /**
-     * Display restaurant tables with search and pagination.
-     */
     public function index(Request $request): Response
     {
         $search = $request->query('search');
@@ -51,17 +48,11 @@ class RestaurantTableController extends Controller
         ]);
     }
 
-    /**
-     * Show the form for creating a restaurant table.
-     */
     public function create(): Response
     {
         return Inertia::render('restaurant-tables/create');
     }
 
-    /**
-     * Store a new restaurant table.
-     */
     public function store(
         StoreRestaurantTableRequest $request
     ): RedirectResponse {
@@ -73,9 +64,6 @@ class RestaurantTableController extends Controller
             ->with('success', 'Restaurant table created successfully.');
     }
 
-    /**
-     * Update an existing restaurant table.
-     */
     public function update(
         UpdateRestaurantTableRequest $request,
         RestaurantTable $restaurantTable

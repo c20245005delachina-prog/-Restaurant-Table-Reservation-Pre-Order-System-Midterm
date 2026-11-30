@@ -24,12 +24,13 @@ interface MenuItem {
 }
 
 interface OrderItem {
+    [key: string]: number;
     menu_item_id: number;
     quantity: number;
 }
 
 interface ReservationForm {
-    [key: string]: any;
+    [key: string]: string | number | OrderItem[];
     customer_name: string;
     contact_number: string;
     restaurant_table_id: number | string;

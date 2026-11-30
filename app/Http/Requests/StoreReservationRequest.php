@@ -11,9 +11,6 @@ class StoreReservationRequest extends FormRequest
         return true;
     }
 
-    /**
-     * Sanitize input before validation.
-     */
     protected function prepareForValidation(): void
     {
         $name = trim(strip_tags(

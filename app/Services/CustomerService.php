@@ -7,9 +7,6 @@ use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 
 class CustomerService
 {
-    /**
-     * Sanitize customer name.
-     */
     private function sanitizeName(string $name): string
     {
         $name = trim(strip_tags($name));
@@ -17,9 +14,6 @@ class CustomerService
         return mb_convert_case($name, MB_CASE_TITLE, 'UTF-8');
     }
 
-    /**
-     * Sanitize contact number.
-     */
     private function sanitizeContactNumber(string $contactNumber): string
     {
         $contactNumber = trim(strip_tags($contactNumber));
@@ -32,9 +26,6 @@ class CustomerService
         return ($hasLeadingPlus ? '+' : '').$digits;
     }
 
-    /**
-     * Sanitize search input.
-     */
     private function sanitizeSearch(?string $search): ?string
     {
         if ($search === null) {
@@ -49,9 +40,6 @@ class CustomerService
         return $search !== '' ? $search : null;
     }
 
-    /**
-     * Display customers with optimized search and pagination.
-     */
     public function paginate(
         ?string $search = null,
         int $perPage = 10
@@ -102,9 +90,6 @@ class CustomerService
             ->withQueryString();
     }
 
-    /**
-     * Create a customer.
-     */
     public function createCustomer(array $data): Customer
     {
         $data['customer_name'] = $this->sanitizeName(
@@ -118,9 +103,6 @@ class CustomerService
         return Customer::create($data);
     }
 
-    /**
-     * Update a customer.
-     */
     public function updateCustomer(array $data, int $id): Customer
     {
         $customer = Customer::findOrFail($id);
@@ -143,9 +125,6 @@ class CustomerService
         return $customer;
     }
 
-    /**
-     * Delete a customer.
-     */
     public function deleteCustomer(int $id): void
     {
         // A transaction is unnecessary for a single delete operation.

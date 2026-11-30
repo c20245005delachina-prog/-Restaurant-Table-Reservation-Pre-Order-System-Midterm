@@ -1,6 +1,9 @@
+
 import AppLayout from '@/layouts/app-layout';
 import { Head, Link, router } from '@inertiajs/react';
-import { FormEvent, useState } from 'react';
+import { useState } from 'react';
+import type { FormEvent } from 'react';
+import { Plus, Eye, Pencil, Trash2 } from 'lucide-react';
 
 interface Customer {
     id: number;
@@ -125,6 +128,8 @@ export default function Index({ reservations, filters }: Props) {
 
             <div className="min-h-screen bg-gray-100 px-4 py-8 sm:px-6 lg:px-8">
                 <div className="mx-auto w-full max-w-7xl">
+
+                    {/* PAGE HEADER */}
                     <div className="mb-8 flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
                         <div>
                             <p className="text-sm font-semibold uppercase tracking-wider text-teal-700">
@@ -148,15 +153,19 @@ export default function Index({ reservations, filters }: Props) {
                                 Dashboard
                             </Link>
 
+                            {/* CREATE RESERVATION */}
                             <Link
                                 href="/reservations/create"
-                                className="rounded-lg bg-teal-700 px-5 py-3 text-sm font-semibold text-white shadow-sm hover:bg-teal-800"
+                                title="Create Reservation"
+                                className="inline-flex items-center gap-2 rounded-lg bg-teal-700 px-5 py-3 text-sm font-semibold text-white shadow-sm hover:bg-teal-800"
                             >
-                                + New Reservation
+                                <Plus size={18} />
+                                Create Reservation
                             </Link>
                         </div>
                     </div>
 
+                    {/* RESERVATION STATISTICS */}
                     <div className="mb-6 grid gap-5 sm:grid-cols-2">
                         <div className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
                             <p className="text-sm font-medium text-gray-500">
@@ -179,7 +188,10 @@ export default function Index({ reservations, filters }: Props) {
                         </div>
                     </div>
 
+                    {/* RESERVATION TABLE CONTAINER */}
                     <div className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
+
+                        {/* TABLE HEADER */}
                         <div className="flex flex-col justify-between gap-4 border-b border-gray-200 px-6 py-5 sm:flex-row sm:items-center">
                             <div>
                                 <h2 className="text-lg font-bold text-gray-900">
@@ -196,7 +208,7 @@ export default function Index({ reservations, filters }: Props) {
                             </span>
                         </div>
 
-                        {/* Search */}
+                        {/* SEARCH */}
                         <div className="border-b border-gray-200 bg-gray-50 px-6 py-5">
                             <form
                                 onSubmit={handleSearch}
@@ -243,6 +255,7 @@ export default function Index({ reservations, filters }: Props) {
                             )}
                         </div>
 
+                        {/* EMPTY STATE OR RESERVATION RECORDS */}
                         {reservations.data.length === 0 ? (
                             <div className="px-6 py-16 text-center">
                                 <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-teal-50 text-3xl">
@@ -272,14 +285,16 @@ export default function Index({ reservations, filters }: Props) {
                                 ) : (
                                     <Link
                                         href="/reservations/create"
-                                        className="mt-5 inline-block rounded-lg bg-teal-700 px-5 py-3 text-sm font-semibold text-white hover:bg-teal-800"
+                                        className="mt-5 inline-flex items-center gap-2 rounded-lg bg-teal-700 px-5 py-3 text-sm font-semibold text-white hover:bg-teal-800"
                                     >
-                                        + Create Reservation
+                                        <Plus size={18} />
+                                        Create Reservation
                                     </Link>
                                 )}
                             </div>
                         ) : (
                             <>
+                                {/* RESERVATION RECORDS TABLE */}
                                 <div className="w-full overflow-x-auto">
                                     <table className="w-full min-w-[1050px] text-left text-sm">
                                         <thead className="bg-gray-50 text-xs uppercase tracking-wide text-gray-600">
@@ -362,31 +377,41 @@ export default function Index({ reservations, filters }: Props) {
                                                         {peso(reservation.deposit_paid)}
                                                     </td>
 
+                                                    {/* CRUD ACTION ICONS */}
                                                     <td className="px-5 py-5">
-                                                        <div className="flex flex-wrap gap-2">
+                                                        <div className="flex flex-wrap items-center gap-2">
+
+                                                            {/* VIEW */}
                                                             <Link
                                                                 href={`/reservations/${reservation.id}`}
-                                                                className="rounded-lg border border-gray-300 bg-white px-3 py-2 text-xs font-semibold text-gray-800 hover:bg-gray-50"
+                                                                title="View Reservation"
+                                                                aria-label={`View reservation ${reservation.id}`}
+                                                                className="rounded-lg border border-gray-300 bg-white p-2 text-blue-600 hover:bg-blue-50"
                                                             >
-                                                                View
+                                                                <Eye size={18} />
                                                             </Link>
 
+                                                            {/* EDIT */}
                                                             <Link
                                                                 href={`/reservations/${reservation.id}/edit`}
-                                                                className="rounded-lg bg-yellow-400 px-3 py-2 text-xs font-semibold text-gray-900 hover:bg-yellow-500"
+                                                                title="Edit Reservation"
+                                                                aria-label={`Edit reservation ${reservation.id}`}
+                                                                className="rounded-lg bg-yellow-400 p-2 text-gray-900 hover:bg-yellow-500"
                                                             >
-                                                                Edit
+                                                                <Pencil size={18} />
                                                             </Link>
 
+                                                            {/* DELETE */}
                                                             <button
                                                                 type="button"
-                                                                onClick={() =>
-                                                                    deleteReservation(reservation.id)
-                                                                }
-                                                                className="rounded-lg bg-red-50 px-3 py-2 text-xs font-semibold text-red-600 hover:bg-red-100"
+                                                                title="Delete Reservation"
+                                                                aria-label={`Delete reservation ${reservation.id}`}
+                                                                onClick={() => deleteReservation(reservation.id)}
+                                                                className="rounded-lg bg-red-50 p-2 text-red-600 hover:bg-red-100"
                                                             >
-                                                                Delete
+                                                                <Trash2 size={18} />
                                                             </button>
+
                                                         </div>
                                                     </td>
                                                 </tr>
@@ -395,7 +420,7 @@ export default function Index({ reservations, filters }: Props) {
                                     </table>
                                 </div>
 
-                                {/* Pagination */}
+                                {/* PAGINATION */}
                                 {reservations.links.length > 3 && (
                                     <div className="flex flex-wrap items-center justify-center gap-2 border-t border-gray-200 px-6 py-5">
                                         {reservations.links.map((link, index) => (
@@ -425,6 +450,7 @@ export default function Index({ reservations, filters }: Props) {
                         )}
                     </div>
 
+                    {/* FOOTER */}
                     <p className="mt-6 text-center text-xs text-gray-400">
                         Restaurant Table Reservation & Pre-Order System
                     </p>

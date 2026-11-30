@@ -13,21 +13,22 @@ Route::get('/', function () {
 
 Route::middleware(['auth', 'verified'])->group(function () {
 
+    // Dashboard
     Route::get('/dashboard', [DashboardController::class, 'index'])
-        ->middleware(['auth', 'verified'])
         ->name('dashboard');
 
-    Route::resource('reservations', ReservationController::class)
-        ->only(['index', 'create', 'store', 'show', 'edit', 'update', 'destroy']);
+    // Reservations CRUD
+    Route::resource('reservations', ReservationController::class);
 
-    Route::resource('restaurant-tables', RestaurantTableController::class)
-        ->only(['index', 'create', 'store', 'edit', 'update']);
+    // Restaurant Tables CRUD
+    Route::resource('restaurant-tables', RestaurantTableController::class);
 
-    Route::resource('menu-items', MenuItemController::class)
-        ->only(['index', 'create', 'store', 'update']);
+    // Menu Items CRUD
+    Route::resource('menu-items', MenuItemController::class);
 
-    Route::resource('customers', CustomerController::class)
-        ->only(['index', 'create', 'store', 'show', 'edit', 'update', 'destroy']);
+    // Customers CRUD
+    Route::resource('customers', CustomerController::class);
+
 });
 
 require __DIR__.'/settings.php';

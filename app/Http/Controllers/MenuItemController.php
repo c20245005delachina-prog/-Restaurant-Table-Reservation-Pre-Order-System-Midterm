@@ -13,13 +13,11 @@ use Inertia\Response;
 
 class MenuItemController extends Controller
 {
-    protected MenuItemService $menuItemService;
+    public function __construct(
+        protected MenuItemService $menuItemService
+    ) {}
 
-    public function __construct(MenuItemService $menuItemService)
-    {
-        $this->menuItemService = $menuItemService;
-    }
-
+    // READ: Display all menu items
     public function index(Request $request): Response
     {
         $search = $request->query('search');
@@ -32,11 +30,13 @@ class MenuItemController extends Controller
         ]);
     }
 
+    // CREATE: Display creation form
     public function create(): Response
     {
         return Inertia::render('menu-items/create');
     }
 
+    // CREATE: Save new menu item
     public function store(StoreMenuItemRequest $request): RedirectResponse
     {
         $this->menuItemService->createMenuItem($request->validated());
@@ -45,6 +45,24 @@ class MenuItemController extends Controller
             ->with('success', 'Menu item created successfully.');
     }
 
+    // READ: Display individual menu item
+    public function show(MenuItem $menuItem): Response
+    {
+        return Inertia::render('menu-items/show', [
+            'menuItem' => $this->menuItemService
+                ->findMenuItem($menuItem->id),
+        ]);
+    }
+
+    // UPDATE: Display editing form
+    public function edit(MenuItem $menuItem): Response
+    {
+        return Inertia::render('menu-items/edit', [
+            'menuItem' => $menuItem,
+        ]);
+    }
+
+    // UPDATE: Save changes
     public function update(
         UpdateMenuItemRequest $request,
         MenuItem $menuItem
@@ -56,5 +74,14 @@ class MenuItemController extends Controller
 
         return redirect()->route('menu-items.index')
             ->with('success', 'Menu item updated successfully.');
+    }
+
+    // DELETE: Remove menu item
+    public function destroy(MenuItem $menuItem): RedirectResponse
+    {
+        $this->menuItemService->deleteMenuItem($menuItem->id);
+
+        return redirect()->route('menu-items.index')
+            ->with('success', 'Menu item deleted successfully.');
     }
 }

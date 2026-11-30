@@ -20,9 +20,6 @@ class ReservationController extends Controller
         private ReservationService $service
     ) {}
 
-    /**
-     * Display all reservations.
-     */
     public function index(Request $request): Response
     {
         $search = trim(strip_tags(
@@ -56,9 +53,6 @@ class ReservationController extends Controller
         ]);
     }
 
-    /**
-     * Show the reservation creation form.
-     */
     public function create(): Response
     {
         return Inertia::render('reservations/create', [
@@ -84,9 +78,6 @@ class ReservationController extends Controller
         ]);
     }
 
-    /**
-     * Store a new reservation.
-     */
     public function store(
         StoreReservationRequest $request
     ): RedirectResponse {
@@ -98,9 +89,6 @@ class ReservationController extends Controller
             ->with('success', 'Reservation saved successfully!');
     }
 
-    /**
-     * Display a specific reservation.
-     */
     public function show(int $id): Response
     {
         $reservation = Reservation::query() // CORRECT
@@ -116,9 +104,6 @@ class ReservationController extends Controller
         ]);
     }
 
-    /**
-     * Show the reservation editing form.
-     */
     public function edit(int $id): Response
     {
         $reservation = Reservation::query()
@@ -154,9 +139,6 @@ class ReservationController extends Controller
         ]);
     }
 
-    /**
-     * Update an existing reservation.
-     */
     public function update(
         UpdateReservationRequest $request,
         int $id
@@ -172,9 +154,6 @@ class ReservationController extends Controller
             ->with('success', 'Reservation updated successfully.');
     }
 
-    /**
-     * Delete a reservation.
-     */
     public function destroy(int $id): RedirectResponse
     {
         $reservation = Reservation::query()->findOrFail($id);

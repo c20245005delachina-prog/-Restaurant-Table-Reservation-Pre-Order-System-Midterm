@@ -12,15 +12,6 @@ use Illuminate\Validation\ValidationException;
 
 class ReservationService
 {
-    /*
-    |--------------------------------------------------------------------------
-    | Text Sanitization
-    |--------------------------------------------------------------------------
-    */
-
-    /**
-     * Remove HTML tags and normalize whitespace.
-     */
     private function cleanText(?string $value): string
     {
         $value = strip_tags($value ?? '');
@@ -28,9 +19,6 @@ class ReservationService
         return preg_replace('/\s+/', ' ', trim($value)) ?? '';
     }
 
-    /**
-     * Sanitize contact numbers.
-     */
     private function cleanPhone(?string $value): string
     {
         $value = trim(strip_tags($value ?? ''));
@@ -42,15 +30,6 @@ class ReservationService
         return ($hasPlus ? '+' : '').$phone;
     }
 
-    /*
-    |--------------------------------------------------------------------------
-    | Numeric Sanitization
-    |--------------------------------------------------------------------------
-    */
-
-    /**
-     * Sanitize and validate monetary values.
-     */
     private function money($value): float
     {
         if (! is_numeric($value)) {
@@ -70,9 +49,6 @@ class ReservationService
         return $amount;
     }
 
-    /**
-     * Sanitize positive integer values.
-     */
     private function positiveInteger($value, string $field): int
     {
         $filtered = filter_var($value, FILTER_VALIDATE_INT);
@@ -86,15 +62,6 @@ class ReservationService
         return $filtered;
     }
 
-    /*
-    |--------------------------------------------------------------------------
-    | Customer Management
-    |--------------------------------------------------------------------------
-    */
-
-    /**
-     * Find an existing customer or create a new one.
-     */
     private function findOrCreateCustomer(
         string $name,
         string $phone
@@ -120,16 +87,6 @@ class ReservationService
         return $customer;
     }
 
-    /*
-    |--------------------------------------------------------------------------
-    | Prepare Reservation Menu Items
-    |--------------------------------------------------------------------------
-    */
-
-    /**
-     * Sanitize menu item IDs and quantities.
-     * Calculate totals using current database menu prices.
-     */
     private function prepareItems(array $items): array
     {
         if (empty($items)) {
@@ -207,15 +164,6 @@ class ReservationService
         ];
     }
 
-    /*
-    |--------------------------------------------------------------------------
-    | Reservation Validation
-    |--------------------------------------------------------------------------
-    */
-
-    /**
-     * Check whether the selected table can accommodate the guests.
-     */
     private function checkCapacity(
         RestaurantTable $table,
         int $partySize
@@ -227,9 +175,6 @@ class ReservationService
         }
     }
 
-    /**
-     * Validate the required deposit.
-     */
     private function checkDeposit(float $deposit, float $total): void
     {
         if ($deposit < 0 || $deposit > $total) {
@@ -238,12 +183,6 @@ class ReservationService
             ]);
         }
     }
-
-    /*
-    |--------------------------------------------------------------------------
-    | Create Reservation
-    |--------------------------------------------------------------------------
-    */
 
     public function createReservation(array $data): Reservation
     {
@@ -332,12 +271,6 @@ class ReservationService
         });
     }
 
-    /*
-    |--------------------------------------------------------------------------
-    | Update Reservation
-    |--------------------------------------------------------------------------
-    */
-
     public function updateReservation(
         Reservation $reservation,
         array $data
@@ -349,10 +282,6 @@ class ReservationService
             $reservation = Reservation::whereKey($reservation->id)
                 ->lockForUpdate()
                 ->firstOrFail();
-
-            /*
-             * Update customer information when supplied.
-             */
 
             if (
                 array_key_exists('customer_name', $data) ||
@@ -388,10 +317,6 @@ class ReservationService
                 $reservation->customer_id = $customer->id;
             }
 
-            /*
-             * Update restaurant table.
-             */
-
             $tableId = $this->positiveInteger(
                 $data['restaurant_table_id']
                     ?? $reservation->restaurant_table_id,
@@ -402,20 +327,12 @@ class ReservationService
                 ->lockForUpdate()
                 ->firstOrFail();
 
-            /*
-             * Update party size.
-             */
-
             $partySize = $this->positiveInteger(
                 $data['party_size'] ?? $reservation->party_size,
                 'party_size'
             );
 
             $this->checkCapacity($table, $partySize);
-
-            /*
-             * Update menu items when supplied.
-             */
 
             if (array_key_exists('items', $data)) {
 
@@ -433,19 +350,11 @@ class ReservationService
                 $total = (float) $reservation->total_amount;
             }
 
-            /*
-             * Update deposit.
-             */
-
             $deposit = $this->money(
                 $data['deposit_paid'] ?? $reservation->deposit_paid
             );
 
             $this->checkDeposit($deposit, $total);
-
-            /*
-             * Save reservation changes.
-             */
 
             $reservation->restaurant_table_id = $table->id;
             $reservation->party_size = $partySize;
@@ -465,12 +374,6 @@ class ReservationService
             ]);
         });
     }
-
-    /*
-    |--------------------------------------------------------------------------
-    | Create Restaurant Table
-    |--------------------------------------------------------------------------
-    */
 
     public function createRestaurantTable(array $data): RestaurantTable
     {
@@ -494,12 +397,6 @@ class ReservationService
 
         return RestaurantTable::create($tableData);
     }
-
-    /*
-    |--------------------------------------------------------------------------
-    | Update Restaurant Table
-    |--------------------------------------------------------------------------
-    */
 
     public function updateRestaurantTable(
         RestaurantTable $table,
