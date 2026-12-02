@@ -1,4 +1,3 @@
-
 import { Link } from '@inertiajs/react';
 import type { ReactNode } from 'react';
 
@@ -14,14 +13,15 @@ export default function AuthSimpleLayout({
     description,
 }: AuthSimpleLayoutProps) {
     return (
-        <div className="flex min-h-screen flex-col items-center justify-center bg-gradient-to-br from-purple-100 via-pink-50 to-purple-200 p-6 dark:from-gray-950 dark:via-purple-950 dark:to-gray-900">
+        <div className="flex min-h-screen flex-col items-center justify-center bg-[#F5F7F6] px-4 py-8 sm:px-6">
 
+            {/* LOGO AND SYSTEM NAME */}
             <div className="mb-8 text-center">
                 <Link
                     href="/"
-                    className="inline-flex flex-col items-center gap-2"
+                    className="inline-flex flex-col items-center gap-3"
                 >
-                    <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-purple-600 text-white shadow-lg shadow-purple-300 dark:shadow-purple-950">
+                    <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-teal-700 text-white shadow-lg shadow-teal-700/20">
                         <svg
                             xmlns="http://www.w3.org/2000/svg"
                             width="32"
@@ -40,20 +40,21 @@ export default function AuthSimpleLayout({
                         </svg>
                     </div>
 
-                    <span className="text-xl font-bold text-purple-900 dark:text-purple-200">
+                    <span className="text-xl font-bold tracking-tight text-slate-800">
                         Restaurant Reservation
                     </span>
                 </Link>
             </div>
 
-            <div className="w-full max-w-md rounded-2xl border border-purple-100 bg-white p-8 shadow-xl shadow-purple-200/50 dark:border-purple-800 dark:bg-gray-900 dark:shadow-none">
+            {/* AUTHENTICATION CARD */}
+            <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-lg shadow-slate-200/50 sm:p-8">
 
                 <div className="mb-7 text-center">
-                    <h1 className="text-2xl font-bold text-gray-900 dark:text-white">
+                    <h1 className="text-2xl font-bold tracking-tight text-slate-800">
                         {title}
                     </h1>
 
-                    <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">
+                    <p className="mt-2 text-sm leading-relaxed text-slate-500">
                         {description}
                     </p>
                 </div>
@@ -62,7 +63,8 @@ export default function AuthSimpleLayout({
 
             </div>
 
-            <p className="mt-8 text-center text-xs text-gray-500 dark:text-gray-400">
+            {/* FOOTER */}
+            <p className="mt-8 text-center text-xs text-slate-500">
                 © {new Date().getFullYear()} Restaurant Reservation System
             </p>
 

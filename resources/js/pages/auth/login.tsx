@@ -37,13 +37,21 @@ export default function Login({ status, canResetPassword }: LoginProps) {
     };
 
     return (
-        <AuthLayout title="Log in to your account" description="Enter your email and password below to log in">
+        <AuthLayout
+            title="Log in to your account"
+            description="Enter your email and password below to log in"
+        >
             <Head title="Log in" />
 
             <form className="flex flex-col gap-6" onSubmit={submit}>
                 <div className="grid gap-6">
+
+                    {/* EMAIL ADDRESS */}
                     <div className="grid gap-2">
-                        <Label htmlFor="email">Email address</Label>
+                        <Label htmlFor="email" className="font-semibold text-slate-700">
+                            Email address
+                        </Label>
+
                         <Input
                             id="email"
                             type="email"
@@ -54,19 +62,30 @@ export default function Login({ status, canResetPassword }: LoginProps) {
                             value={data.email}
                             onChange={(e) => setData('email', e.target.value)}
                             placeholder="email@example.com"
+                            className="border-slate-300 bg-slate-50 text-slate-800 placeholder:text-slate-400 focus-visible:border-teal-600 focus-visible:ring-teal-600"
                         />
+
                         <InputError message={errors.email} />
                     </div>
 
+                    {/* PASSWORD */}
                     <div className="grid gap-2">
-                        <div className="flex items-center">
-                            <Label htmlFor="password">Password</Label>
+                        <div className="flex items-center justify-between">
+                            <Label htmlFor="password" className="font-semibold text-slate-700">
+                                Password
+                            </Label>
+
                             {canResetPassword && (
-                                <TextLink href={route('password.request')} className="ml-auto text-sm" tabIndex={5}>
+                                <TextLink
+                                    href={route('password.request')}
+                                    className="ml-auto text-sm font-medium text-teal-700 hover:text-teal-800"
+                                    tabIndex={5}
+                                >
                                     Forgot password?
                                 </TextLink>
                             )}
                         </div>
+
                         <Input
                             id="password"
                             type="password"
@@ -76,30 +95,66 @@ export default function Login({ status, canResetPassword }: LoginProps) {
                             value={data.password}
                             onChange={(e) => setData('password', e.target.value)}
                             placeholder="Password"
+                            className="border-slate-300 bg-slate-50 text-slate-800 placeholder:text-slate-400 focus-visible:border-teal-600 focus-visible:ring-teal-600"
                         />
+
                         <InputError message={errors.password} />
                     </div>
 
+                    {/* REMEMBER ME */}
                     <div className="flex items-center space-x-3">
-                        <Checkbox id="remember" name="remember" tabIndex={3} />
-                        <Label htmlFor="remember">Remember me</Label>
+                        <Checkbox
+                            id="remember"
+                            name="remember"
+                            tabIndex={3}
+                            checked={data.remember}
+                            onCheckedChange={(checked) =>
+                                setData('remember', checked === true)
+                            }
+                            className="border-slate-300 data-[state=checked]:border-teal-700 data-[state=checked]:bg-teal-700"
+                        />
+
+                        <Label
+                            htmlFor="remember"
+                            className="cursor-pointer text-sm font-medium text-slate-600"
+                        >
+                            Remember me
+                        </Label>
                     </div>
 
-                    <Button type="submit" className="mt-4 w-full" tabIndex={4} disabled={processing}>
-                        {processing && <LoaderCircle className="h-4 w-4 animate-spin" />}
+                    {/* LOGIN BUTTON */}
+                    <Button
+                        type="submit"
+                        className="mt-3 w-full bg-teal-700 font-semibold text-white shadow-sm transition-colors hover:bg-teal-800"
+                        tabIndex={4}
+                        disabled={processing}
+                    >
+                        {processing && (
+                            <LoaderCircle className="mr-2 h-4 w-4 animate-spin" />
+                        )}
                         Log in
                     </Button>
                 </div>
 
-                <div className="text-muted-foreground text-center text-sm">
+                {/* REGISTER LINK */}
+                <div className="text-center text-sm text-slate-500">
                     Don't have an account?{' '}
-                    <TextLink href={route('register')} tabIndex={5}>
+                    <TextLink
+                        href={route('register')}
+                        className="font-semibold text-teal-700 hover:text-teal-800"
+                        tabIndex={5}
+                    >
                         Sign up
                     </TextLink>
                 </div>
             </form>
 
-            {status && <div className="mb-4 text-center text-sm font-medium text-green-600">{status}</div>}
+            {/* STATUS MESSAGE */}
+            {status && (
+                <div className="mt-4 text-center text-sm font-medium text-teal-700">
+                    {status}
+                </div>
+            )}
         </AuthLayout>
     );
 }

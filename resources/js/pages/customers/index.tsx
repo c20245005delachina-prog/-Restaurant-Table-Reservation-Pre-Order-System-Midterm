@@ -1,6 +1,8 @@
+
 import AppLayout from '@/layouts/app-layout';
 import { Head, Link, router } from '@inertiajs/react';
 import { FormEvent, useState } from 'react';
+import { ClipboardList, Eye, Pencil, Search, Trash2, Users, X, Plus } from 'lucide-react';
 
 interface Customer {
     id: number;
@@ -82,7 +84,7 @@ export default function Index({ customers, filters }: IndexProps) {
         <AppLayout>
             <Head title="Customer Management" />
 
-            <div className="min-h-screen bg-gray-100 px-6 py-8">
+            <div className="min-h-screen bg-[#F5F7F6] px-6 py-8">
                 <div className="mx-auto max-w-7xl">
 
                     {/* PAGE HEADER */}
@@ -111,9 +113,10 @@ export default function Index({ customers, filters }: IndexProps) {
 
                             <Link
                                 href="/customers/create"
-                                className="rounded-lg bg-teal-700 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-teal-800"
+                                className="inline-flex items-center gap-2 rounded-lg bg-teal-700 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-teal-800"
                             >
-                                + Add Customer
+                                <Plus size={18} />
+                                Add Customer
                             </Link>
                         </div>
                     </div>
@@ -132,8 +135,8 @@ export default function Index({ customers, filters }: IndexProps) {
                                     </h2>
                                 </div>
 
-                                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-teal-50 text-2xl">
-                                    👥
+                                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-teal-50 text-teal-700">
+                                    <Users size={24} />
                                 </div>
                             </div>
                         </div>
@@ -150,8 +153,8 @@ export default function Index({ customers, filters }: IndexProps) {
                                     </h2>
                                 </div>
 
-                                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-yellow-50 text-2xl">
-                                    📋
+                                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-teal-50 text-teal-700">
+                                    <ClipboardList size={24} />
                                 </div>
                             </div>
                         </div>
@@ -187,8 +190,9 @@ export default function Index({ customers, filters }: IndexProps) {
 
                                 <button
                                     type="submit"
-                                    className="rounded-lg bg-teal-700 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-teal-800"
+                                    className="inline-flex items-center justify-center gap-2 rounded-lg bg-teal-700 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-teal-800"
                                 >
+                                    <Search size={16} />
                                     Search
                                 </button>
 
@@ -196,8 +200,9 @@ export default function Index({ customers, filters }: IndexProps) {
                                     <button
                                         type="button"
                                         onClick={clearSearch}
-                                        className="rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-sm font-semibold text-gray-600 transition hover:bg-gray-100"
+                                        className="inline-flex items-center justify-center gap-2 rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-sm font-semibold text-gray-600 transition hover:bg-gray-100"
                                     >
+                                        <X size={16} />
                                         Clear
                                     </button>
                                 )}
@@ -269,31 +274,41 @@ export default function Index({ customers, filters }: IndexProps) {
                                                     {customer.contact_number}
                                                 </td>
 
+                                                {/* ICON ACTION BUTTONS */}
                                                 <td className="px-6 py-4">
                                                     <div className="flex items-center justify-center gap-2">
+
+                                                        {/* VIEW */}
                                                         <Link
                                                             href={`/customers/${customer.id}`}
-                                                            className="rounded-lg border border-gray-200 px-3 py-2 text-xs font-semibold text-gray-700 transition hover:bg-gray-100"
+                                                            title="View Customer"
+                                                            aria-label={`View ${customer.customer_name}`}
+                                                            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-gray-200 bg-white text-gray-600 shadow-sm transition-colors hover:border-teal-300 hover:bg-teal-50 hover:text-teal-700"
                                                         >
-                                                            View
+                                                            <Eye size={17} />
                                                         </Link>
 
+                                                        {/* EDIT */}
                                                         <Link
                                                             href={`/customers/${customer.id}/edit`}
-                                                            className="rounded-lg bg-yellow-400 px-3 py-2 text-xs font-semibold text-gray-900 transition hover:bg-yellow-500"
+                                                            title="Edit Customer"
+                                                            aria-label={`Edit ${customer.customer_name}`}
+                                                            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-amber-200 bg-amber-50 text-amber-700 shadow-sm transition-colors hover:bg-amber-100"
                                                         >
-                                                            Edit
+                                                            <Pencil size={16} />
                                                         </Link>
 
+                                                        {/* DELETE */}
                                                         <button
                                                             type="button"
-                                                            onClick={() =>
-                                                                deleteCustomer(customer)
-                                                            }
-                                                            className="rounded-lg bg-red-50 px-3 py-2 text-xs font-semibold text-red-600 transition hover:bg-red-100"
+                                                            onClick={() => deleteCustomer(customer)}
+                                                            title="Delete Customer"
+                                                            aria-label={`Delete ${customer.customer_name}`}
+                                                            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-red-200 bg-red-50 text-red-600 shadow-sm transition-colors hover:bg-red-100"
                                                         >
-                                                            Delete
+                                                            <Trash2 size={17} />
                                                         </button>
+
                                                     </div>
                                                 </td>
                                             </tr>
@@ -304,8 +319,8 @@ export default function Index({ customers, filters }: IndexProps) {
                                                 colSpan={3}
                                                 className="px-6 py-16 text-center"
                                             >
-                                                <div className="text-4xl">
-                                                    👥
+                                                <div className="flex justify-center text-teal-600">
+                                                    <Users size={40} />
                                                 </div>
 
                                                 <p className="mt-3 font-semibold text-gray-700">
@@ -328,9 +343,10 @@ export default function Index({ customers, filters }: IndexProps) {
 
                                                 <Link
                                                     href="/customers/create"
-                                                    className="mt-4 ml-2 inline-block rounded-lg bg-teal-700 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-teal-800"
+                                                    className="mt-4 ml-2 inline-flex items-center gap-2 rounded-lg bg-teal-700 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-teal-800"
                                                 >
-                                                    + Add Customer
+                                                    <Plus size={16} />
+                                                    Add Customer
                                                 </Link>
                                             </td>
                                         </tr>
@@ -376,8 +392,8 @@ export default function Index({ customers, filters }: IndexProps) {
                     </div>
 
                     {/* INFORMATION NOTE */}
-                    <div className="mt-6 flex items-start gap-3 rounded-xl border border-yellow-200 bg-yellow-50 p-4">
-                        <span className="text-lg text-yellow-600">
+                    <div className="mt-6 flex items-start gap-3 rounded-xl border border-teal-100 bg-teal-50 p-4">
+                        <span className="text-lg font-bold text-teal-700">
                             !
                         </span>
 
